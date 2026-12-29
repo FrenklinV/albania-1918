@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Albania 1918 Census Explorer</title>
+<meta name="claude:search" content="Searchable explorer of the 1918 census of Albania in English and Albanian. Look up people by name, surname and village, open their household, and browse pages for places and surnames with age charts, jobs and religion. Red, black and white design with the Albanian eagle. A genealogy and family history tool.">
+<link rel="icon" href="al.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<style>
+/* Flag red leads, black supports, white page. Archivo, wide for titles. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1416);--ink:light-dark(#171112,#f6f0ef);--mut:light-dark(#655b5c,#b9adad);--line:light-dark(#dcd5d4,#43373a);--soft:light-dark(#f3efee,#281e21);--red:#cf1019;--hot:light-dark(#cf1019,#ff6b6b);--land:light-dark(#e6e0de,#3a2e31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto;padding-inline:20px}
+h1,h2{font-stretch:114%;font-weight:800;line-height:1.08;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(25px,3.2vw,34px)}h3{font-size:18px;margin:0 0 8px}
+p{max-width:66ch;margin:0 0 14px}a{color:inherit;text-underline-offset:3px}.mut{color:var(--mut)}.sm{font-size:14px}
+button,input,select{font:inherit;color:inherit;min-height:44px}button{cursor:pointer}
+.btn{background:var(--bg);border:1.5px solid var(--ink);border-radius:4px;padding:8px 16px;font-weight:600}.btn:hover{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}[hidden]{display:none!important}
+:root[lang=en] [lang=sq],:root[lang=sq] [lang=en]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="eagle" fill="currentColor"><path id="wing" d="M272 93.3c-4.6 0-12.3 1.5-12.2 5-13-2.1-14.3 3.2-13.5 8q2-2.9 3.9-3.1 2.5-.3 5.4 1.4a22 22 0 0 1 4.8 4.1c-4.6 1.1-8.2.4-11.8-.2a17 17 0 0 1-5.7-2.4c-1.5-1-2-2-4.3-4.3-2.7-2.8-5.6-2-4.7 2.3 2.1 4 5.6 5.8 10 6.6 2.1.3 5.3 1 8.9 1s7.6-.5 9.8 0c-1.3.8-2.8 2.3-5.8 2.8s-7.5-1.8-10.3-2.4c.3 2.3 3.3 4.5 9.1 5.7 9.6 2 17.5 3.6 22.8 6.5a37 37 0 0 1 10.9 9.2c4.7 5.5 5 9.8 5.2 10.8 1 8.8-2.1 13.8-7.9 15.4-2.8.7-8-.7-9.8-2.9-2-2.2-3.7-6-3.2-12 .5-2.2 3.1-8.3.9-9.5a274 274 0 0 0-32.3-15.1c-2.5-1-4.5 2.4-5.3 3.8a50 50 0 0 1-36-23.7c-4.2-7.6-11.3 0-10.1 7.3 1.9 8 8 13.8 15.4 18s17 8.2 26.5 8c5.2 1 5.1 7.6-1 8.9-12.1 0-21.8-.2-30.9-9-6.9-6.3-10.7 1.2-8.8 5.4 3.4 13.1 22.1 16.8 41 12.6 7.4-1.2 3 6.6 1 6.7-8 5.7-22.1 11.2-34.6 0-5.7-4.4-9.6-.8-7.4 5.5 5.5 16.5 26.7 13 41.2 5 3.7-2.1 7.1 2.7 2.6 6.4-18.1 12.6-27.1 12.8-35.3 8-10.2-4.1-11 7.2-5 11 6.7 4 23.8 1 36.4-7 5.4-4 5.6 2.3 2.2 4.8-14.9 12.9-20.8 16.3-36.3 14.2-7.7-.6-7.6 8.9-1.6 12.6 8.3 5.1 24.5-3.3 37-13.8 5.3-2.8 6.2 1.8 3.6 7.3a54 54 0 0 1-21.8 18c-7 2.7-13.6 2.3-18.3.7-5.8-2-6.5 4-3.3 9.4 1.9 3.3 9.8 4.3 18.4 1.3s17.8-10.2 24.1-18.5c5.5-4.9 4.9 1.6 2.3 6.2-12.6 20-24.2 27.4-39.5 26.2-6.7-1.2-8.3 4-4 9 7.6 6.2 17 6 25.4-.2 7.3-7 21.4-22.4 28.8-30.6 5.2-4.1 6.9 0 5.3 8.4-1.4 4.8-4.8 10-14.3 13.6-6.5 3.7-1.6 8.8 3.2 9 2.7 0 8.1-3.2 12.3-7.8 5.4-6.2 5.8-10.3 8.8-19.9 2.8-4.6 7.9-2.4 7.9 2.4-2.5 9.6-4.5 11.3-9.5 15.2-4.7 4.5 3.3 6 6 4.1 7.8-5.2 10.6-12 13.2-18.2 2-4.4 7.4-2.3 4.8 5-6 17.4-16 24.2-33.3 27.8-1.7.3-2.8 1.3-2.2 3.3l7 7c-10.7 3.2-19.4 5-30.2 8l-14.8-9.8c-1.3-3.2-2-8.2-9.8-4.7-5.2-2.4-7.7-1.5-10.6 1 4.2 0 6 1.2 7.7 3.1 2.2 5.7 7.2 6.3 12.3 4.7 3.3 2.7 5 4.9 8.4 7.7l-16.7-.5c-6-6.3-10.6-6-14.8-1-3.3.5-4.6.5-6.8 4.4 3.4-1.4 5.6-1.8 7.1-.3 6.3 3.7 10.4 2.9 13.5 0l17.5 1.1c-2.2 2-5.2 3-7.5 4.8-9-2.6-13.8 1-15.4 8.3a17 17 0 0 0-1.2 9.3q1.1-4.6 4.9-7c8 2 11-1.3 11.5-6.1 4-3.2 9.8-3.9 13.7-7.1 4.6 1.4 6.8 2.3 11.4 3.8q2.4 7.5 11.3 5.6c7 .2 5.8 3.2 6.4 5.5 2-3.3 1.9-6.6-2.5-9.6-1.6-4.3-5.2-6.3-9.8-3.8-4.4-1.2-5.5-3-9.9-4.3 11-3.5 18.8-4.3 29.8-7.8l7.7 6.8q2.3 1.5 3.8 0c6.9-10 10-18.7 16.3-25.3 2.5-2.8 5.6-6.4 9-7.3 1.7-.5 3.8-.2 5.2 1.3 1.3 1.4 2.4 4.1 2 8.2-.7 5.7-2.1 7.6-3.7 11s-3.6 5.6-5.7 8.3c-4 5.3-9.4 8.4-12.6 10.5-6.4 4.1-9 2.3-14 2-6.4.7-8 3.8-2.8 8.1 4.8 2.6 9.2 2.9 12.8 2.2 3-.6 6.6-4.5 9.2-6.6 2.8-3.3 7.6.6 4.3 4.5-5.9 7-11.7 11.6-19 11.5-7.7 1-6.2 5.3-1.2 7.4 9.2 3.7 17.4-3.3 21.6-8 3.2-3.5 5.5-3.6 5 1.9-3.3 9.9-7.6 13.7-14.8 14.2-5.8-.6-5.9 4-1.6 7 9.6 6.6 16.6-4.8 19.9-11.6 2.3-6.2 5.9-3.3 6.3 1.8 0 6.9-3 12.4-11.3 19.4 6.3 10.1 13.7 20.4 20 30.5l19.2-214L320 139c-2-1.8-8.8-9.8-10.5-11-.7-.6-1-1-.1-1.4s3-.8 4.5-1c-4-4.1-7.6-5.4-15.3-7.6 1.9-.8 3.7-.4 9.3-.6a30 30 0 0 0-13.5-10.2c4.2-3 5-3.2 9.2-6.7a86 86 0 0 1-19.5-3.8 37 37 0 0 0-12-3.4zm.8 8.4c3.8 0 6.1 1.3 6.1 2.9s-2.3 2.9-6.1 2.9-6.2-1.5-6.2-3c0-1.6 2.4-2.8 6.2-2.8"/><use href="#wing" transform="matrix(-1 0 0 1 640 0)"/></g></defs></svg>
+<style>
+.top{background:var(--red);color:#fff}.top .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding-block:10px}
+.logo{font-weight:800;font-stretch:114%;font-size:19px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;min-height:44px}.logo svg{width:32px;height:34px;color:#000}
+.top nav{display:flex;gap:20px}.top nav a{text-decoration:none;font-weight:600;padding:10px 0;border-bottom:3px solid transparent}.top nav a:hover,.top nav a[aria-current]{border-color:#fff}
+.lang{display:flex}.lang button{background:none;border:1.5px solid #fff;color:#fff;padding:0 12px;font-weight:600;font-size:15px}.lang button:first-child{border-radius:4px 0 0 4px;border-right:0}.lang button:last-child{border-radius:0 4px 4px 0}.lang [aria-pressed=true]{background:#fff;color:#9c0b12}
+.top :focus-visible,.hero :focus-visible{outline-color:#fff}
+@media(max-width:600px){.top nav{order:3;width:100%;justify-content:space-between}.top .in{row-gap:0}}
+</style>
+<header class="top"><div class="in">
+<a class="logo" href="#home"><svg viewBox="150 85 340 312" aria-hidden="true"><use href="#eagle"/></svg><span lang="en">Albania 1918</span><span lang="sq">Shqipëria 1918</span></a>
+<nav><a href="#people"><span lang="en">People</span><span lang="sq">Njerëzit</span></a><a href="#places"><span lang="en">Places</span><span lang="sq">Vendet</span></a><a href="#surnames"><span lang="en">Surnames</span><span lang="sq">Mbiemrat</span></a><a href="#about"><span lang="en">About</span><span lang="sq">Të dhënat</span></a></nav>
+<div class="lang" role="group" aria-label="Language / Gjuha"><button id="lsq" aria-label="Shqip">SQ</button><button id="len" aria-label="English">EN</button></div>
+</div></header>
+<main>
+<style>
+.hero{background:var(--red);color:#fff;overflow:hidden}.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:34px 48px}
+.hero>.in>svg{width:100%;max-height:480px;color:#000}.hero p{font-size:18px}
+.find{display:flex;background:#fff;border-radius:6px;padding:6px;margin:22px 0 12px;color:#171112}.find input{flex:1;border:0;background:none;padding:0 14px;font-size:18px;min-height:52px;outline-offset:-2px}.find input::placeholder{color:#6b6061}.hero .find :focus-visible{outline-color:#171112}
+.find button{background:#171112;color:#fff;border:0;border-radius:3px;padding:0 24px;font-weight:700}
+.try{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center}.try button{background:none;border:0;padding:0;color:#fff;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr;gap:6px;padding-block:8px 30px}.hero>.in>svg{order:-1;height:200px}.find button{padding:0 16px}.find input{font-size:16px;padding:0 10px}}
+</style>
+<div id="v-home">
+<section class="hero"><div class="in"><div>
+<h1><span lang="en">Find your family in the 1918 census of Albania</span><span lang="sq">Gjej familjen tënde në regjistrimin e vitit 1918</span></h1>
+<p><span lang="en">140,611 people in 27,792 households, written down by name in 291 towns and villages.</span><span lang="sq">140.611 njerëz në 27.792 familje, të shënuar me emër në 291 qytete e fshatra.</span></p>
+<form class="find" id="hf"><input id="hq" type="search" autocomplete="off" aria-label="Name, surname or village / Emri, mbiemri ose fshati"><button><span lang="en">Search</span><span lang="sq">Kërko</span></button></form>
+<div class="try" id="try"><span lang="en">Try</span><span lang="sq">Provo</span><button>Hoxha Shkodra</button><button>Fatime Tirana</button><button>Kazazi</button></div>
+</div><svg viewBox="150 85 340 312" role="img" aria-label="The double-headed eagle of the Albanian flag"><use href="#eagle"/></svg></div></section>
+
+<style>.sec{padding-block:56px}.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start}@media(max-width:760px){.duo{grid-template-columns:1fr;gap:26px}.sec{padding-block:40px}}
+.mapbox{background:#171112;color:#d9cfcf;aspect-ratio:540/1060}.mapbox:has(svg){aspect-ratio:auto}.mapbox p{margin:0;padding:12px 4px;max-width:none}.map{width:100%;height:auto;display:block;font-family:inherit}
+.map .cty{fill:#cf1019;stroke:#8d0b12;stroke-width:1}.map .lit{fill:#f0565c}.map .shd{fill:#780910}.map .dot{fill:#fff;stroke:#171112;stroke-width:2}.map .hit{fill:transparent}.map a text{font-size:18px;font-weight:700;fill:#fff;paint-order:stroke;stroke:#171112;stroke-width:4.5px;stroke-linejoin:round}.map .minor text{font-size:14px;font-weight:600;stroke-width:3.5px}.map .geo{font-size:15px;fill:#a8989a}.map .wtr{font-size:18px;font-style:italic;letter-spacing:.06em}
+.map a:hover .dot,.map a:focus-visible .dot{fill:#171112;stroke:#fff}.map a:focus{outline:0}
+@media(max-width:600px){.map a text{font-size:23px}.map .minor text{display:none}.map .geo{font-size:19px}}
+.mapsec{background:#171112;color:#fff}.mapsec .duo{align-items:center;padding-block:40px}#v-places .mapbox{padding:0 10px}
+.bars{list-style:none;margin:0;padding:0}.bars li{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;min-height:36px}.bars i{display:block;height:14px;background:var(--red);min-width:2px}.bars b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.bars a{padding:6px 0}
+@media(max-width:600px){.bars li{grid-template-columns:minmax(0,8.4em) minmax(0,1fr) 3.6em;gap:8px}}</style>
+<section class="mapsec"><div class="in duo"><div class="mapbox"></div><div>
+<h2><span lang="en">Start with a town or village</span><span lang="sq">Fillo me një qytet ose fshat</span></h2>
+<p><span lang="en">Each place has its own page with its people, surnames, jobs and ages.</span><span lang="sq">Çdo vend ka faqen e vet me njerëzit, mbiemrat, punët dhe moshat.</span></p>
+<ul class="bars" id="hplaces"></ul><p style="margin-top:16px"><a href="#places"><span lang="en">See all 291 places</span><span lang="sq">Shiko të 291 vendet</span></a></p></div></div></section>
+
+<style>.blk .in{padding-block:56px}.dots{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 10px}.dots i{width:24px;height:24px;border-radius:50%;background:light-dark(#d2c9c8,#54464a)}.dots i.y{background:var(--red)}.blk h3{margin-top:0;font-size:20px}</style>
+<section class="blk"><div class="in duo"><div>
+<h2><span lang="en">One man in six could read and write. One woman in thirty.</span><span lang="sq">Një në gjashtë burra dinte shkrim e këndim. Një në tridhjetë gra.</span></h2>
+<p class="mut"><span lang="en">People aged 10 and over in this file. In the town of Shkodra it was 28 in 100, in Kruja 6 in 100, men and women together.</span><span lang="sq">Njerëz 10 vjeç e lart në këto të dhëna. Në qytetin e Shkodrës ishin 28 në 100, në Krujë 6 në 100, burra e gra së bashku.</span></p></div>
+<div><h3><span lang="en">Men</span><span lang="sq">Burra</span></h3><div class="dots" id="d1"></div><h3 style="margin-top:22px"><span lang="en">Women</span><span lang="sq">Gra</span></h3><div class="dots" id="d2"></div></div></div></section>
+
+<style>.agec{display:flex;align-items:flex-end;gap:2px;height:230px;margin-top:22px;border-bottom:1.5px solid var(--ink)}.agec i{flex:1;background:var(--mut)}.agec i.r{background:var(--red)}.agex{display:flex;justify-content:space-between;font-size:14px;margin-top:4px}</style>
+<section class="sec" style="padding-top:0"><div class="in">
+<h2><span lang="en">Treat every age as an estimate</span><span lang="sq">Merre çdo moshë si të përafërt</span></h2>
+<p><span lang="en">Among people aged 20 to 79, 64 in 100 ages end in 0 or 5, shown in red. Many people did not know their exact age. If yours says 40, look from about 35 to 45.</span><span lang="sq">Te njerëzit 20 deri 79 vjeç, 64 në 100 mosha mbarojnë me 0 ose 5, këtu me të kuqe. Shumë veta nuk e dinin moshën e saktë. Nëse shkruan 40, kërko afërsisht nga 35 deri në 45.</span></p>
+<div class="agec" id="agec" role="img" aria-label="People at each age from 20 to 79. Ages ending in 0 or 5 tower over the others."></div><div class="agex"><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>79</span></div></div></section>
+
+<style>.gora{background:var(--red);color:#fff}.gora .in{padding-block:56px}.gora .bars i{background:#fff}</style>
+<section class="gora"><div class="in duo"><div>
+<h2><span lang="en">The sweet-makers who were away</span><span lang="sq">Ëmbëltorët që ishin në kurbet</span></h2>
+<p><span lang="en">2,149 people are listed as makers of sweets, pastry, halva or boza. Nearly all come from the mountain villages of the Zhuri district, such as Brod, Borje and Restelica.</span><span lang="sq">2.149 veta janë shënuar si prodhues ëmbëlsirash, hallve ose boze. Pothuajse të gjithë janë nga fshatrat malore të rrethit të Zhurit, si Brodi, Borja dhe Restelica.</span></p>
+<p><span lang="en">1,478 of them were absent at the count. The clerks often noted where they worked: Bulgaria, Bosnia, Turkey, Serbia.</span><span lang="sq">1.478 prej tyre mungonin gjatë regjistrimit. Shkruesit shpesh shënuan ku punonin: Bullgari, Bosnjë, Turqi, Serbi.</span></p></div>
+<div><h3><span lang="en">Sweet and boza makers by village</span><span lang="sq">Ëmbëltorë dhe bozaxhinj sipas fshatit</span></h3><ul class="bars" id="gora"></ul></div></div></section>
+
+<section class="sec"><div class="in">
+<h2><span lang="en">The names people carried</span><span lang="sq">Emrat që mbanin njerëzit</span></h2>
+<div class="duo" style="margin-top:20px"><div><h3><span lang="en">Men</span><span lang="sq">Burra</span></h3><ul class="bars" id="n1"></ul></div><div><h3><span lang="en">Women</span><span lang="sq">Gra</span></h3><ul class="bars" id="n2"></ul></div></div></div></section>
+</div>
+
+<style>
+.page{padding-block:32px 64px}.bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.bar label{font-size:14px;font-weight:600;display:grid;gap:4px}.fld{background:var(--bg);border:1.5px solid var(--mut);border-radius:4px;padding:8px 12px;font-size:16px;width:100%}
+.big{font-size:19px;min-height:56px;border:2px solid var(--ink)}.wide{grid-column:1/-1}.ages{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chk{display:flex!important;align-items:center;gap:10px!important;grid-column:span 2}.chk input{width:22px;min-height:22px;accent-color:var(--red)}
+@media(max-width:760px){.bar{grid-template-columns:1fr 1fr}.chk{grid-column:1/-1}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut);font-weight:600}td a{font-weight:700}.num{text-align:right;font-variant-numeric:tabular-nums}
+.res tbody tr{cursor:pointer}.res tbody tr:hover{background:var(--soft)}.res .div td{padding-top:26px;font-weight:700;cursor:default;background:var(--bg)}
+@media(max-width:600px){.res thead{display:none}.res tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 0;border-bottom:1px solid var(--line)}.res td{border:0;padding:0 8px 0 0}.res td:nth-child(1){font-size:17px}.res td:nth-child(2){text-align:right}.res td:nth-child(n+3){grid-column:1/-1;color:var(--mut);font-size:15px}.res .div td{grid-column:1/-1!important}}
+</style>
+<div id="load" class="in page" hidden><p role="status" id="lmsg"></p></div>
+<section id="v-people" class="in page" hidden>
+<h1><span lang="en">People</span><span lang="sq">Njerëzit</span></h1>
+<div class="bar"><label class="wide" for="q"><span lang="en">First name, surname and village, in any order</span><span lang="sq">Emri, mbiemri dhe fshati, në çfarëdo rendi</span><input id="q" type="search" class="fld big" autocomplete="off"></label>
+<label for="fs"><span lang="en">Sex</span><span lang="sq">Gjinia</span><select id="fs" class="fld"></select></label>
+<label for="a1"><span lang="en">Age from, to</span><span lang="sq">Mosha nga, deri</span><span class="ages"><input id="a1" class="fld" inputmode="numeric" maxlength="3" aria-label="Age from / Mosha nga"><input id="a2" class="fld" inputmode="numeric" maxlength="3" aria-label="Age to / Mosha deri"></span></label>
+<label for="fr"><span lang="en">Religion</span><span lang="sq">Feja</span><select id="fr" class="fld"></select></label>
+<label for="fg"><span lang="en">Work</span><span lang="sq">Puna</span><select id="fg" class="fld"></select></label>
+<label for="fp"><span lang="en">Place</span><span lang="sq">Vendi</span><select id="fp" class="fld"></select></label>
+<label for="so"><span lang="en">Sort by</span><span lang="sq">Rendit sipas</span><select id="so" class="fld"></select></label>
+<label class="chk" for="sim"><input type="checkbox" id="sim" checked><span lang="en">Also show similar spellings, like Hoxha and Hodja</span><span lang="sq">Shfaq edhe shkrime të ngjashme, si Hoxha dhe Hodja</span></label></div>
+<div class="row"><b id="count" role="status" style="margin-right:auto"></b><button class="btn" id="clr"><span lang="en">Clear</span><span lang="sq">Pastro</span></button><button class="btn" id="cpr"></button></div>
+<table class="res"><thead><tr><th><span lang="en">Name</span><span lang="sq">Emri</span></th><th><span lang="en">Age</span><span lang="sq">Mosha</span></th><th><span lang="en">In the household</span><span lang="sq">Në familje</span></th><th><span lang="en">Work as written</span><span lang="sq">Puna siç u shkrua</span></th><th><span lang="en">Place</span><span lang="sq">Vendi</span></th></tr></thead><tbody id="rows"></tbody></table>
+<div class="row"><button class="btn" id="more"><span lang="en">Show 50 more</span><span lang="sq">Shfaq 50 të tjerë</span></button></div></section>
+
+<section id="v-places" class="in page" hidden><div class="duo"><div class="mapbox"></div><div>
+<h1><span lang="en">Places</span><span lang="sq">Vendet</span></h1><label for="pq"><b><span lang="en">Find a place or district</span><span lang="sq">Gjej një vend ose rreth</span></b><input id="pq" type="search" class="fld big" autocomplete="off"></label><p id="pc" class="mut" style="margin-top:12px" role="status"></p><ul class="bars" id="plist"></ul></div></div></section>
+
+<section id="v-surnames" class="in page" hidden><h1><span lang="en">Surnames</span><span lang="sq">Mbiemrat</span></h1>
+<p><span lang="en">Many families had no fixed surname in 1918, or changed it later. The clerk may have written a father’s name, a house name or a place instead.</span><span lang="sq">Shumë familje nuk kishin mbiemër të caktuar në 1918, ose e ndryshuan më vonë. Shkruesi mund të ketë shënuar emrin e babait, të shtëpisë ose të vendit.</span></p>
+<label for="sq"><b><span lang="en">Find a surname</span><span lang="sq">Gjej një mbiemër</span></b><input id="sq" type="search" class="fld big" autocomplete="off" style="max-width:560px;display:block"></label><p id="sc" class="mut" style="margin-top:12px" role="status"></p><ul class="bars" id="slist"></ul></section>
+
+<style>
+@media(max-width:760px){#v-places .mapbox{order:2}}
+.back{display:inline-block;padding:8px 0;margin-bottom:8px}.fam td{padding-block:12px}.fam .me{background:var(--soft)}.fam .me td:first-child{box-shadow:inset 5px 0 0 var(--red);padding-left:16px}.fam td:first-child{padding-left:16px}.fam .rl{font-weight:600}
+@media(max-width:600px){.fam thead{display:none}.fam tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 0;border-bottom:1px solid var(--line)}.fam td{border:0;padding:1px 10px 1px 14px!important}.fam td:nth-child(n+3){grid-column:1/-1;font-size:15px}.fam .me{box-shadow:inset 5px 0 0 var(--red)}.fam .me td:first-child{box-shadow:none}}
+.figs{display:flex;flex-wrap:wrap;gap:12px 44px;border-block:1.5px solid var(--ink);padding:16px 0;margin:20px 0 32px}.figs b{display:block;font-size:30px;font-weight:800;font-stretch:114%;line-height:1.15}
+.pyr div{display:grid;grid-template-columns:1fr 54px 1fr;gap:6px;align-items:center;font-size:13px;line-height:18px}.pyr i{display:block;height:14px;min-width:0}.pyr .l{justify-self:end;background:var(--ink)}.pyr .r{background:var(--red)}.pyr span{text-align:center}.pyr .hd{font-size:15px;font-weight:700}.pyr .hd b:first-child{text-align:right}
+.gap{margin-top:44px}</style>
+<section id="v-detail" class="in page" hidden></section>
+
+<section id="v-about" class="in page" hidden>
+<div lang="en"><h1>About the data</h1>
+<p>The Austro-Hungarian army occupied most of Albania in 1916. From March to July 1918 its officers, helped by Albanian officers, wrote down the population household by household. The surviving lists are in the archive of the Austrian Academy of Sciences.</p>
+<p>The University of Graz turned part of those lists into a database, funded by the Austrian Science Fund. This site shows that database.</p>
+<h2 class="gap">If your ancestor is missing</h2>
+<p>That does not mean they were not counted. The database covers six cities and 285 villages, chosen as a sample, out of a much larger census. Parts of the south and southeast were never occupied, and some lists were lost. The <a href="https://albanianstats.com/1918/">albanianstats explorer</a> covers more villages and shows the original scans.</p>
+<h2 class="gap">Read the figures with care</h2>
+<p>Charts here count the people in the database. They are not estimates for all of Albania: cities, and villages with Orthodox Christians or ethnic minorities, are over-represented. Estimates need the weights published with the original file.</p>
+<p>Names and jobs appear as transcribed, in Albanian and German, so one family can appear under several spellings. 2,239 people have no recorded age. Job groups come from the researchers’ coding, with three group names reworded here to fit the jobs they hold. Birth years are 1918 minus the age, so they are rough.</p>
+<p>The map shows only 26 places, positioned by hand and approximate. Rivers, lakes and mountains are drawn by hand too. County borders are today’s. Zhuri, Brod and Restelica are in Kosovo today.</p></div>
+<div lang="sq"><h1>Rreth të dhënave</h1>
+<p>Ushtria austro-hungareze pushtoi pjesën më të madhe të Shqipërisë në vitin 1916. Nga marsi deri në korrik 1918 oficerët e saj, me ndihmën e oficerëve shqiptarë, regjistruan popullsinë familje për familje. Listat e ruajtura gjenden në arkivin e Akademisë Austriake të Shkencave.</p>
+<p>Universiteti i Gracit ktheu një pjesë të listave në bazë të dhënash, me financim nga Fondi Austriak i Shkencës. Kjo faqe tregon atë bazë të dhënash.</p>
+<h2 class="gap">Nëse nuk e gjen të parin tënd</h2>
+<p>Kjo nuk do të thotë se nuk u regjistrua. Baza përfshin gjashtë qytete dhe 285 fshatra, të zgjedhura si mostër nga një regjistrim shumë më i madh. Pjesë të jugut dhe juglindjes nuk u pushtuan, dhe disa lista humbën. <a href="https://albanianstats.com/1918/">Faqja albanianstats</a> përfshin më shumë fshatra dhe tregon listat origjinale të skanuara.</p>
+<h2 class="gap">Lexoji shifrat me kujdes</h2>
+<p>Grafikët numërojnë njerëzit në bazën e të dhënave. Nuk janë vlerësime për gjithë Shqipërinë: qytetet dhe fshatrat me të krishterë ortodoksë ose pakica janë të mbipërfaqësuara. Për vlerësime duhen peshat e botuara me të dhënat origjinale.</p>
+<p>Emrat dhe punët janë siç u transkriptuan, në shqip dhe gjermanisht, prandaj një familje mund të shfaqet me disa shkrime. 2.239 veta nuk kanë moshë të shënuar. Grupet e punëve vijnë nga kodimi i studiuesve; tri emra grupesh janë riformuluar këtu. Viti i lindjes është 1918 minus mosha, pra i përafërt.</p>
+<p>Harta tregon vetëm 26 vende, të vendosura me dorë dhe të përafërta. Edhe lumenjtë, liqenet dhe malet janë vizatuar me dorë. Kufijtë e qarqeve janë të sotmit. Zhuri, Brodi dhe Restelica janë sot në Kosovë.</p></div>
+<h2 class="gap"><span lang="en">Source and licence</span><span lang="sq">Burimi dhe licenca</span></h2>
+<p id="cite">Siegfried Gruber, Karl Kaser, Gentiana Kera, Enriketa Pandelejmoni. 1918 Census of Albania, Version 1.1 [Mosaic Historical Microdata File]. mosaic.ipums.org, 2024.</p>
+<p><a href="https://gams.uni-graz.at/o:histdem.21"><span lang="en">Original data at the University of Graz</span><span lang="sq">Të dhënat origjinale në Universitetin e Gracit</span></a>. <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>: <span lang="en">reuse with credit, not for commercial use. The data was reformatted for this site. The University of Graz did not make or endorse this site.</span><span lang="sq">ripërdorim me citim, jo për qëllime tregtare. Të dhënat u riformatuan për këtë faqe. Universiteti i Gracit nuk e ka krijuar dhe as miratuar këtë faqe.</span></p>
+<p><span lang="en">Map borders:</span><span lang="sq">Kufijtë e hartës:</span> <a href="https://www.amcharts.com/">amCharts</a></p>
+<button class="btn" id="cpc"><span lang="en">Copy citation</span><span lang="sq">Kopjo citimin</span></button></section>
+</main>
+<style>footer{background:#171112;color:#fff}footer .in{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 32px;font-size:15px;justify-content:space-between}#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:4px;font-weight:600;max-width:90vw}</style>
+<footer><div class="in"><span><span lang="en">Data: University of Graz, CC BY-NC 4.0</span><span lang="sq">Të dhënat: Universiteti i Gracit, CC BY-NC 4.0</span></span><a href="#about"><span lang="en">What is missing, and how to cite</span><span lang="sq">Çfarë mungon dhe si të citohet</span></a></div></footer>
+<div id="toast" role="status" hidden></div>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</body></html>
